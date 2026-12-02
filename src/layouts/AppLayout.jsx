@@ -1,9 +1,16 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
 import { useAuth } from '../context/useAuth'
 import ErrorBoundary from '../components/ErrorBoundary'
 
 export default function AppLayout() {
   const { user, signOut } = useAuth()
+  const location = useLocation()
+  useEffect(() => {
+    const content = document.querySelector('.shell-content')
+    if (content) content.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [location.pathname])
   return <div className="app-shell">
     <aside className="sidebar"><div className="brand"><img src={`${import.meta.env.BASE_URL}Logo_QSQK7.png`} alt="Logo Trường Quân sự Quân khu 7" /><span className="brand-title">Hệ thống Quản lý kho<br />Tiểu đoàn 5</span></div>
       <nav aria-label="Điều hướng chính">

@@ -15,6 +15,7 @@ const request = async promise => {
     }
     const safe = new Error(message)
     safe.status = status || undefined
+    safe.response = error?.response
     throw safe
   }
 }
@@ -23,6 +24,7 @@ export const damageRepairService = {
   get: reportId => request(api.get(`/damage-repair/${reportId}`)),
   open: reportId => request(api.post(`/damage-repair/${reportId}/open`)),
   propose: (reportId, itemId, data) => request(api.post(`/damage-repair/${reportId}/items/${itemId}/allocations`, data)),
+  start: (reportId, itemId, data) => request(api.post(`/damage-repair/${reportId}/items/${itemId}/allocations`, {...data,mode:'START'})),
   accept: (id, data) => request(api.post(`/damage-repair/allocations/${id}/accept`, data)),
   result: (id, data) => request(api.post(`/damage-repair/allocations/${id}/result`, data)),
   inspect: (id, data) => request(api.post(`/damage-repair/allocations/${id}/inspect`, data)),
