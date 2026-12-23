@@ -1,11 +1,18 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
 import { useAuth } from '../context/useAuth'
 import ErrorBoundary from '../components/ErrorBoundary'
 
 export default function AppLayout() {
   const { user, signOut } = useAuth()
+  const location = useLocation()
+  useEffect(() => {
+    const content = document.querySelector('.shell-content')
+    if (content) content.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [location.pathname])
   return <div className="app-shell">
-    <aside className="sidebar"><div className="brand"><img src={`${import.meta.env.BASE_URL}Logo_QSQK7.png`} alt="Logo Trường Quân sự Quân khu 7" /><span className="brand-title">Hệ thống Quản lý kho<br />Tiểu đoàn 5</span></div>
+    <aside className="sidebar"><div className="brand"><img src={`${import.meta.env.BASE_URL}Logo_QSQK7.png`} alt="Logo Trường Quân sự Quân khu 7" /><span className="brand-title"><span>Hệ thống quản lý</span><span>doanh trại</span><span>Tiểu đoàn 5</span></span></div>
       <nav aria-label="Điều hướng chính">
         <NavLink className="nav-primary" to="/" end>Tổng quan</NavLink>
         <NavLink className="nav-primary" to="/account/security">Tài khoản cá nhân</NavLink>
@@ -46,7 +53,7 @@ export default function AppLayout() {
       </nav>
     </aside>
     <div className="shell-main"><header className="shell-header">
-      <div><p className="eyebrow">HỆ THỐNG NỘI BỘ</p><h1>Quản lý kho Tiểu đoàn 5</h1></div>
+      <div><p className="eyebrow">HỆ THỐNG NỘI BỘ</p><h1>Hệ thống quản lý doanh trại Tiểu đoàn 5</h1></div>
       <div className="account"><span>{user.full_name}<small>{user.role.name} · {user.unit.name}</small></span><button type="button" onClick={signOut}>Đăng xuất</button></div>
     </header><main className="shell-content"><ErrorBoundary resetKey={window.location.pathname}><Outlet /></ErrorBoundary></main></div>
   </div>
