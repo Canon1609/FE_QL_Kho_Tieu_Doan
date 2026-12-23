@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react'
+import { env } from 'node:process'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
@@ -12,7 +13,7 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       '/api': {
-        target: process.env.VITE_DEV_PROXY_TARGET || 'http://backend:5000',
+        target: env.VITE_DEV_PROXY_TARGET || 'http://backend:5000',
         changeOrigin: true,
       },
     },

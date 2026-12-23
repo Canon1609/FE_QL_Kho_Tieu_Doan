@@ -34,6 +34,7 @@ axiosClient.interceptors.request.use((config) => {
   return config
 })
 axiosClient.interceptors.response.use((response) => response, (error) => {
+  // Deliberately do not retry 429 responses: login and mutations must never be replayed automatically.
   if (error.response?.status === 401 && !['/auth/login', '/auth/google', '/auth/google/reset', '/auth/google/link', '/auth/change-password'].some(path => error.config?.url?.endsWith(path))) unauthorizedHandler()
   // Read-only search has an inline error/retry state; redirecting loses filters and prevents retry.
   // Keep the global forbidden route for all other workflows.

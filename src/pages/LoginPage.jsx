@@ -18,15 +18,21 @@ export default function LoginPage() {
   if (user) return <Navigate to="/" replace />
   async function submit(event) {
     event.preventDefault()
+    if (pending) return
     setError(''); setPending(true)
     try {
       await signIn(username, password, remember)
       navigate(location.state?.from || '/', { replace: true })
     } catch (err) {
-      setError(err.response?.status === 401 ? 'Tên đăng nhập hoặc mật khẩu không đúng.' : 'Không thể đăng nhập. Vui lòng thử lại.')
+      if (err.response?.status === 429) {
+        const seconds = Number(err.response.headers?.['retry-after'] || err.response.data?.retryAfter || 0)
+        const wait = seconds > 0 ? ` Vui lòng thử lại sau ${seconds < 60 ? `${seconds} giây` : `${Math.ceil(seconds / 60)} phút`}.` : ' Vui lòng thử lại sau ít phút.'
+        setError(`Bạn đã thao tác quá nhiều lần.${wait}`)
+      } else setError(err.response?.status === 401 ? 'Tên đăng nhập hoặc mật khẩu không đúng.' : 'Không thể đăng nhập. Vui lòng thử lại.')
     } finally { setPending(false) }
   }
   async function google(credential) {
+    if (pending) return
     setError(''); setPending(true)
     try { await signInGoogle(credential, remember); navigate('/', { replace: true }) }
     catch (err) { setError(err.response?.data?.message || 'Không thể đăng nhập bằng Google.') }
