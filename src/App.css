@@ -31,6 +31,18 @@
 .accounts-page .account-card { padding: 1.25rem; margin: 1rem 0; box-shadow: none; }
 .accounts-page .account-card h3 { margin-top: 0; }
 .account-card { background: #fff; padding: 1.25rem; margin: 1rem 0; border: 1px solid #d5ddd4; border-radius: 8px; }
+.receipt-catalog-backdrop { z-index: 1100; }
+.receipt-catalog-modal { box-sizing: border-box; width: min(100%, 500px); max-height: min(90vh, 760px); padding: 1.5rem; }
+.receipt-catalog-modal h3 { margin: 0 3rem 1.25rem 0; font-size: 1.3rem; line-height: 1.35; }
+.receipt-catalog-modal > label { display: grid; grid-template-columns: minmax(0,1fr); gap: .45rem; margin: 0 0 1rem; font-weight: 600; }
+.receipt-catalog-modal > label input, .receipt-catalog-modal > label select { box-sizing: border-box; width: 100%; min-width: 0; height: 44px; padding: 0 .75rem; border: 1px solid #929f93; border-radius: .35rem; background: #fff; color: #17212b; font: inherit; }
+.receipt-catalog-modal > label input:focus, .receipt-catalog-modal > label select:focus { outline: 3px solid color-mix(in srgb, var(--primary) 24%, transparent); border-color: var(--primary); }
+.receipt-catalog-footer { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1.25rem; }
+.receipt-catalog-footer button { min-height: 44px; padding: .55rem 1rem; border: 1px solid var(--primary); border-radius: .4rem; font: inherit; font-weight: 650; cursor: pointer; }
+.receipt-catalog-footer .receipt-catalog-cancel { color: #344054; background: #fff; border-color: #aab4bf; }
+.receipt-catalog-footer .receipt-catalog-save { color: #fff; background: var(--primary); }
+.receipt-catalog-footer button:disabled { opacity: .65; cursor: wait; }
+@media (max-width: 540px) { .receipt-catalog-backdrop { align-items: center; padding: .75rem; } .receipt-catalog-modal { width: 100%; padding: 1.25rem; border-radius: .75rem; } .receipt-catalog-footer { justify-content: stretch; } .receipt-catalog-footer button { flex: 1; } }
 .table-scroll { overflow-x: auto; max-width: 100%; }
 .borrow-overdue { display: inline-block; color: #9b2518; background: #fff0eb; border: 1px solid #c84935; border-radius: .4rem; padding: .15rem .45rem; font-weight: 700; white-space: normal; }
 .account-filters { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .7rem; margin: 1rem 0; }
