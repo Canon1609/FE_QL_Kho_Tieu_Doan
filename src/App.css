@@ -1,8 +1,10 @@
 .app-shell { min-height: 100vh; display: grid; grid-template-columns: 240px minmax(0,1fr); }
 .sidebar { background: var(--nav); color: #f5f5ed; padding: 1.5rem 1rem; }
-.brand { display: flex; align-items: center; gap: .7rem; padding: .4rem .35rem 1.5rem; }
-.brand img { display: block; width: 48px; height: 58px; object-fit: contain; flex: 0 0 auto; }
-.brand-title { font-size: .9rem; line-height: 1.35; font-weight: 700; letter-spacing: 0; }
+.brand { display: flex; align-items: center; gap: .8rem; min-width: 0; padding: .4rem .35rem 1.5rem; }
+.brand img { display: block; width: 52px; height: 60px; object-fit: contain; flex: 0 0 auto; }
+.brand-title { display: block; min-width: 0; font-size: .82rem; line-height: 1.4; font-weight: 700; letter-spacing: .015em; overflow-wrap: anywhere; }
+.brand-title span { display: block; }
+@media (max-width: 900px) and (min-width: 768px) { .brand { gap: .5rem; } .brand img { width: 42px; height: 52px; } .brand-title { font-size: .74rem; } }
 .sidebar nav { display: grid; gap: .85rem; }
 .sidebar a { display: block; color: #f5f5ed; text-decoration: none; border-radius: .35rem; }
 .sidebar .nav-primary { padding: .75rem; font-size: 1rem; font-weight: 700; background: #ffffff12; border: 1px solid #ffffff30; }
