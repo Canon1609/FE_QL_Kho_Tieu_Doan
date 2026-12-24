@@ -17,4 +17,9 @@ jobs:
       - run: npm run build
       - uses: docker/setup-buildx-action@v3
       - uses: docker/build-push-action@v6
-        with: { context: ., load: true, tags: d5-fe:ci }
+        with:
+          context: .
+          load: true
+          tags: d5-fe:ci
+          build-args: |
+            VITE_GOOGLE_CLIENT_ID=${{ vars.VITE_GOOGLE_CLIENT_ID }}
